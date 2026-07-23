@@ -1,11 +1,8 @@
-from llm import get_text
-from tools import write_notepad
+from llm import create_plan
+from executer import execute
 
-user_input = input("What should I write?\n> ")
+query = input("You: ")
 
-text = get_text(user_input)
+plan = create_plan(query)
 
-print("LLM generated:\n")
-print(text)
-
-write_notepad(text)
+execute(plan)

@@ -3,17 +3,22 @@ import time
 import pyautogui
 
 
-def write_notepad(text: str):
-    subprocess.Popen("notepad.exe")
-
+def open_application(application: str):
+    subprocess.Popen(application)
     time.sleep(2)
 
+
+def type_text(text: str):
     pyautogui.write(text, interval=0.03)
 
-    pyautogui.hotkey("ctrl", "s")
 
-    time.sleep(1)
+def press_key(key: str):
+    pyautogui.press(key)
 
-    pyautogui.write(r"C:\Users\Public\note.txt")
 
-    pyautogui.press("enter")
+def hotkey(keys: list):
+    pyautogui.hotkey(*keys)
+
+
+def wait(seconds: float):
+    time.sleep(seconds)
